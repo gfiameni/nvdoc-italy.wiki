@@ -1,35 +1,43 @@
-Run one task of myApp on one core of a node:
+### Run one task of myApp on one core of a node:
 
-$ srun myApp
+`$ ssh login.m100.cineca.it -l <your username>`
+
+`$ srun myApp`
 
 This is the simplest way to run a job on a cluster.  In this example, the lone srun command defaults to asking for one task on one core on one node of the default queue charging the default account.
-Run hostname in an interactive allocation:
 
-$ salloc
-salloc: Pending job allocation 150096
-salloc: job 150096 queued and waiting for resources
+`Run hostname in an interactive allocation:`
+
+`$ salloc`
+`salloc: no partition specified, using default partition m100_all_serial`
+`salloc: Pending job allocation 3037981`
+`salloc: job 3037981 queued and waiting for resources`
 
 blocks here until job runs
 
-salloc: job 150096 has been allocated resources
-salloc: Granted job allocation 150096
-
-< LC banner and message of the day >
-
-$ srun hostname
-quartz227
-
-Run it again
+`salloc: job 3037981 has been allocated resources`
+`salloc: Granted job allocation 3037981`
+`salloc: Waiting for resource configuration`
+`salloc: Nodes login06 are ready for job`
+`manpath: warning: $MANPATH set, ignoring /etc/man_db.conf`
 
 $ srun hostname
-quartz227
+login06
+
+Run it again:
+
+`$ srun -n 4 hostname`
+`login06`
+`login06`
+`login06`
+`login06`
 
 Now exit the job and allocation
 
-$ exit
-exit
-salloc: Relinquishing job allocation 150096
-salloc: Job allocation 150096 has been revoked.
+`$ exit`
+`exit`
+`salloc: Relinquishing job allocation 3037981`
+`salloc: Job allocation 3037981 has been revoked.`
 
 Like srun in the first example, salloc defaults to asking for one node of the default queue charging the default account.  Once the job runs and the prompt appears, any further commands are run within the job's allocated resources until exit is invoked.
 Create a batch job script and submit it
