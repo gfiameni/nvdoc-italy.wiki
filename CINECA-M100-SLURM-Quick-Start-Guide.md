@@ -12,15 +12,18 @@ Run hostname in an interactive allocation:
 
 ```salloc: no partition specified, using default partition m100_all_serial
 salloc: Pending job allocation 3037981
-salloc: job 3037981 queued and waiting for resources```
+salloc: job 3037981 queued and waiting for resources
+```
 
 blocks here until job runs
 
-`salloc: job 3037981 has been allocated resources`
-`salloc: Granted job allocation 3037981`
-`salloc: Waiting for resource configuration`
-`salloc: Nodes login06 are ready for job`
-`manpath: warning: $MANPATH set, ignoring /etc/man_db.conf`
+```
+salloc: job 3037981 has been allocated resources
+salloc: Granted job allocation 3037981
+salloc: Waiting for resource configuration
+salloc: Nodes login06 are ready for job
+manpath: warning: $MANPATH set, ignoring /etc/man_db.conf
+```
 
 $ srun hostname
 login06
