@@ -6,13 +6,13 @@
 
 This is the simplest way to run a job on a cluster.  In this example, the lone srun command defaults to asking for one task on one core on one node of the default queue charging the default account.
 
-`Run hostname in an interactive allocation:`
+Run hostname in an interactive allocation:
 
 `$ salloc`
 
-`salloc: no partition specified, using default partition m100_all_serial\n
-salloc: Pending job allocation 3037981\n
-salloc: job 3037981 queued and waiting for resources`
+```salloc: no partition specified, using default partition m100_all_serial
+salloc: Pending job allocation 3037981
+salloc: job 3037981 queued and waiting for resources```
 
 blocks here until job runs
 
