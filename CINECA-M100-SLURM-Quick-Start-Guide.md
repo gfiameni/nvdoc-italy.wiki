@@ -10,8 +10,8 @@ This is the simplest way to run a job on a cluster.  In this example, the lone s
 
 `$ salloc`
 
-`salloc: no partition specified, using default partition m100_all_serial
-salloc: Pending job allocation 3037981
+`salloc: no partition specified, using default partition m100_all_serial\n
+salloc: Pending job allocation 3037981\n
 salloc: job 3037981 queued and waiting for resources`
 
 blocks here until job runs
