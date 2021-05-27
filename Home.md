@@ -1,4 +1,4 @@
-# Welcome to the nvaitc-italy wiki!
+# Welcome to the nvdoc-italy wiki!
 
 ## How to participate
 * https://www.consorzio-cini.it/index.php/en/labaiis-home/labaiis-nvaitc
