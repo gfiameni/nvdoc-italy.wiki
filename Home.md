@@ -5,3 +5,7 @@
 
 ## How to get access to CINECA resources 
 * https://www.hpc.cineca.it/services/iscra
+
+## M100 SLURM Quick Start Guide
+
+* https://github.com/gfiameni/nvdoc-italy/wiki/CINECA-M100-SLURM-Quick-Start-Guide
