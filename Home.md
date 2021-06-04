@@ -9,3 +9,7 @@
 ## M100 SLURM Quick Start Guide
 
 * https://github.com/gfiameni/nvdoc-italy/wiki/CINECA-M100-SLURM-Quick-Start-Guide
+
+## DGX A100 SLURM Quick Start Guide
+
+* https://github.com/gfiameni/nvdoc-italy/wiki/CINECA-DGXA100-SLURM-Quick-Start-Guide
