@@ -1,5 +1,7 @@
 # DGX Guide to run experiments
 
+### Contributors: Renato Sortino (INAF)
+
 ## Login in the DGX CINECA server using your credentials
 `login.dgx.cineca.it`
 
