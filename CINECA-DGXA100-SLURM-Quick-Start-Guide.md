@@ -27,19 +27,19 @@ Use the `srun` command to run parallel jobs on a cluster managed by Slurm ([Refe
 ## Set some environment variables
 `export NVIDIA_DRIVER_CAPABILITIES=all `
 ### Path to user image/credentials cache
-`export ENROOT_CACHE_PATH=/raid/scratch_local/mosaic/{PROJECT_NAME}/enroot-cache`
+`export ENROOT_CACHE_PATH=/raid/scratch_local/$USER/enroot/tmp/enroot-cache/group-$(id -g)`
 ### Path to user container storage
-`export ENROOT_DATA_PATH=/raid/scratch_local/mosaic/{PROJECT_NAME}/enroot-data`
+`export ENROOT_DATA_PATH=/raid/scratch_local/$USER/enroot/tmp/enroot-data/user-$(id -u)`
 ### Path to the runtime working directory
-`export ENROOT_RUNTIME_PATH=/raid/scratch_local/mosaic/{PROJECT_NAME}/enroot-runtime`
+`export ENROOT_RUNTIME_PATH=/raid/scratch_local/$USER/enroot/tmp/enroot-runtime/user-$(id -u)`
 
 ## Navigate to the project folder
 `cd {PROJECT_NAME}`
 
 ## Import and create a Pytorch container
-`enroot import -o pytorch_2010.sqsh 'docker://@nvcr.io#nvidia/pytorch:20.10-py3'`
+`enroot import -o pytorch_2110.sqsh 'docker://@nvcr.io#nvidia/pytorch:21.10-py3'`
 
-`enroot create pytorch_2010.sqsh`
+`enroot create pytorch_2110.sqsh`
 
 ## Start the container with the defined settings
 Use `enroot` to turn the container image into an unprivileged sandbox ([Reference](https://github.com/NVIDIA/enroot))
