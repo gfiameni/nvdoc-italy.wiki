@@ -36,6 +36,12 @@ Refer to the documentation below for details on each command usage:
 ## Example
 
 ```sh
+
+export ENROOT_CACHE_PATH=/raid/scratch_local/$USER/enroot/tmp/enroot-cache/group-$(id -g)
+export ENROOT_DATA_PATH=/raid/scratch_local/$USER/enroot/tmp/enroot-data/user-$(id -u)
+export ENROOT_RUNTIME_PATH=/raid/scratch_local/$USER/enroot/tmp/enroot-runtime/user-$(id -u)
+export ENROOT_MOUNT_HOME=y NVIDIA_DRIVER_CAPABILITIES=all
+
 # Import the CUDA 10.0 image from NVIDIA GPU Cloud
 $ enroot import 'docker://$oauthtoken@nvcr.io#nvidia/cuda:10.0-base'
 
@@ -49,7 +55,6 @@ $ enroot start --root --rw cuda sh -c 'apt update && apt install -y cuda-samples
 $ enroot start --rw cuda sh -c 'cd /usr/local/cuda/samples/5_Simulations/nbody && make -j'
 
 # Run nbody leveraging the X server from the host
-$ export ENROOT_MOUNT_HOME=y NVIDIA_DRIVER_CAPABILITIES=all
 $ enroot start --env DISPLAY --env NVIDIA_DRIVER_CAPABILITIES --mount /tmp/.X11-unix:/tmp/.X11-unix cuda \
     /usr/local/cuda/samples/5_Simulations/nbody/nbody
 
