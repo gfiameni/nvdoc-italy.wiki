@@ -44,7 +44,7 @@ export ENROOT_DATA_PATH=$CINECA_SCRATCH/enroot/tmp/enroot-data/user-$(id -u)
 export ENROOT_RUNTIME_PATH=$CINECA_SCRATCH/enroot/tmp/enroot-runtime/user-$(id -u)
 export ENROOT_MOUNT_HOME=y NVIDIA_DRIVER_CAPABILITIES=all
 
-# Import the CUDA 10.0 image from NVIDIA GPU Cloud
+# Import the PyTorch 21.11 image from NVIDIA GPU Cloud
 $ enroot import -o pytorch.21.11-py3.sqsh "docker://@nvcr.io#nvidia/pytorch:21.11-py3"
 
 # Create a container out of it
