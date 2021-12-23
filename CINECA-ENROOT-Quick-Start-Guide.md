@@ -35,7 +35,7 @@ Refer to the documentation below for details on each command usage:
 
 ## Example
 
-### Create the environment
+### Create the environment (to do only once)
 
 ```sh
 
