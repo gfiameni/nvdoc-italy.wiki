@@ -77,11 +77,11 @@ export ENROOT_RUNTIME_PATH=$CINECA_SCRATCH/enroot/tmp/enroot-runtime/user-$(id -
 export ENROOT_MOUNT_HOME=y NVIDIA_DRIVER_CAPABILITIES=all
 
 enroot start --mount /dgx_scratch/userexternal/code:/workspace/code --mount /raid/DATASETS_AI/epic-kitchens/epic-kitchens-100:/workspace/data/ek-100 --root --env NVIDIA_DRIVER_CAPABILITIES --rw pytorch2111  sh -c 'cd /workspace/code; python train.py; wait'
+```
 
 ### Submit the job
 ```sh
 $ sbatch submit_pytorch.sh
-
 ```
 
 ### Remove the container
