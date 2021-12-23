@@ -20,29 +20,17 @@ Command line utility for manipulating container sandboxes.
 
 ## Commands
 
-Refer to the documentation below for details on each command usage:
-
-* [batch](cmd/batch.md)
-* [bundle](cmd/bundle.md)
-* [create](cmd/create.md)
-* [exec](cmd/exec.md)
-* [export](cmd/export.md)
-* [import](cmd/import.md)
-* [list](cmd/list.md)
-* [remove](cmd/remove.md)
-* [start](cmd/start.md)
-* [version](cmd/version.md)
+Refer to the official [documentation](https://github.com/NVIDIA/enroot/blob/master/doc/usage.md).
 
 ## Example
 
 ### Create the environment (to do only once)
 
 ```sh
-
-export ENROOT_CACHE_PATH=$CINECA_SCRATCH/enroot/tmp/enroot-cache/group-$(id -g)
-export ENROOT_DATA_PATH=$CINECA_SCRATCH/enroot/tmp/enroot-data/user-$(id -u)
-export ENROOT_RUNTIME_PATH=$CINECA_SCRATCH/enroot/tmp/enroot-runtime/user-$(id -u)
-export ENROOT_MOUNT_HOME=y NVIDIA_DRIVER_CAPABILITIES=all
+$ export ENROOT_CACHE_PATH=$CINECA_SCRATCH/enroot/tmp/enroot-cache/group-$(id -g)
+$ export ENROOT_DATA_PATH=$CINECA_SCRATCH/enroot/tmp/enroot-data/user-$(id -u)
+$ export ENROOT_RUNTIME_PATH=$CINECA_SCRATCH/enroot/tmp/enroot-runtime/user-$(id -u)
+$ export ENROOT_MOUNT_HOME=y NVIDIA_DRIVER_CAPABILITIES=all
 
 # Import the PyTorch 21.11 image from NVIDIA GPU Cloud
 $ enroot import -o pytorch.21.11-py3.sqsh "docker://@nvcr.io#nvidia/pytorch:21.11-py3"
@@ -52,6 +40,22 @@ $ enroot create --name pytorch2111 pytorch.21.11-py3.sqsh
 $ enroot list
 pytorch2111
 ```
+### Install a package into the container
+
+```sh
+$ export ENROOT_CACHE_PATH=$CINECA_SCRATCH/enroot/tmp/enroot-cache/group-$(id -g)
+$ export ENROOT_DATA_PATH=$CINECA_SCRATCH/enroot/tmp/enroot-data/user-$(id -u)
+$ export ENROOT_RUNTIME_PATH=$CINECA_SCRATCH/enroot/tmp/enroot-runtime/user-$(id -u)
+$ export ENROOT_MOUNT_HOME=y NVIDIA_DRIVER_CAPABILITIES=all
+
+$ enroot start --root --env NVIDIA_DRIVER_CAPABILITIES --rw pytorch2111 
+
+$root pip install mypackage
+$root exit
+
+```
+
+
 ### SLURM job script example
 
 ```sh (submit_pytorch.sh)
