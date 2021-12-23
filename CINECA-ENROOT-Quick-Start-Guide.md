@@ -35,29 +35,56 @@ Refer to the documentation below for details on each command usage:
 
 ## Example
 
+### Create the environment
+
 ```sh
 
-export ENROOT_CACHE_PATH=/raid/scratch_local/$USER/enroot/tmp/enroot-cache/group-$(id -g)
-export ENROOT_DATA_PATH=/raid/scratch_local/$USER/enroot/tmp/enroot-data/user-$(id -u)
-export ENROOT_RUNTIME_PATH=/raid/scratch_local/$USER/enroot/tmp/enroot-runtime/user-$(id -u)
+export ENROOT_CACHE_PATH=$CINECA_SCRATCH/enroot/tmp/enroot-cache/group-$(id -g)
+export ENROOT_DATA_PATH=$CINECA_SCRATCH/enroot/tmp/enroot-data/user-$(id -u)
+export ENROOT_RUNTIME_PATH=$CINECA_SCRATCH/enroot/tmp/enroot-runtime/user-$(id -u)
 export ENROOT_MOUNT_HOME=y NVIDIA_DRIVER_CAPABILITIES=all
 
 # Import the CUDA 10.0 image from NVIDIA GPU Cloud
-$ enroot import 'docker://$oauthtoken@nvcr.io#nvidia/cuda:10.0-base'
+$ enroot import -o pytorch.21.11-py3.sqsh "docker://@nvcr.io#nvidia/pytorch:21.11-py3"
 
 # Create a container out of it
-$ enroot create --name cuda nvidia+cuda+10.0-base.sqsh
+$ enroot create --name pytorch2111 pytorch.21.11-py3.sqsh
 $ enroot list
-cuda
+pytorch2111
+```
+### SLURM job script example
 
-# Compile the nbody sample inside the container
-$ enroot start --root --rw cuda sh -c 'apt update && apt install -y cuda-samples-10.0'
-$ enroot start --rw cuda sh -c 'cd /usr/local/cuda/samples/5_Simulations/nbody && make -j'
+```sh (submit_pytorch.sh)
 
-# Run nbody leveraging the X server from the host
-$ enroot start --env DISPLAY --env NVIDIA_DRIVER_CAPABILITIES --mount /tmp/.X11-unix:/tmp/.X11-unix cuda \
-    /usr/local/cuda/samples/5_Simulations/nbody/nbody
+#!/bin/bash
+#SBATCH -A <account_name>
+#SBATCH -p dgx_usr_prod
+#SBATCH --time 08:00:00     # format: HH:MM:SS
+#SBATCH -N 1                # 1 node
+#SBATCH --ntasks-per-node=1
+#SBATCH --gres=gpu:1        # 1 gpus per node out of 8
+#SBATCH --mem=128G          # memory per node out
+#SBATCH --job-name=my_job
+#SBATCH --mail-type=ALL
+#SBATCH --cpus-per-task=32
 
-# Remove the container
+#SBATCH --error=job.%J.err
+#SBATCH --output=job.%J.out
+
+export ENROOT_CACHE_PATH=$CINECA_SCRATCH/enroot/tmp/enroot-cache/group-$(id -g)
+export ENROOT_DATA_PATH=$CINECA_SCRATCH/enroot/tmp/enroot-data/user-$(id -u)
+export ENROOT_RUNTIME_PATH=$CINECA_SCRATCH/enroot/tmp/enroot-runtime/user-$(id -u)
+export ENROOT_MOUNT_HOME=y NVIDIA_DRIVER_CAPABILITIES=all
+
+enroot start --mount /dgx_scratch/userexternal/code:/workspace/code --mount /raid/DATASETS_AI/epic-kitchens/epic-kitchens-100:/workspace/data/ek-100 --root --env NVIDIA_DRIVER_CAPABILITIES --rw pytorch2111  sh -c 'cd /workspace/code; python train.py; wait'
+
+### Submit the job
+```sh
+$ sbatch submit_pytorch.sh
+
+```
+
+### Remove the container
+```sh
 $ enroot remove cuda
 ```
