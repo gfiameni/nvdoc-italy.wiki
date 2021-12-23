@@ -86,5 +86,5 @@ $ sbatch submit_pytorch.sh
 
 ### Remove the container
 ```sh
-$ enroot remove cuda
+$ enroot remove pytorch2111 
 ```
