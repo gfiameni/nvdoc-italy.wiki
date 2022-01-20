@@ -24,7 +24,7 @@ Refer to the official [documentation](https://github.com/NVIDIA/enroot/blob/mast
 
 ## Example
 
-### Create the environment (to do only once)
+### Create the environment (to do only once either on the login or compute node)
 
 ```sh
 $ export ENROOT_CACHE_PATH=$CINECA_SCRATCH/enroot/tmp/enroot-cache/group-$(id -g)
@@ -40,7 +40,8 @@ $ enroot create --name pytorch2111 pytorch.21.11-py3.sqsh
 $ enroot list
 pytorch2111
 ```
-### Install a package into the container
+### Install a package into the container (you need to access a compute node first)
+
 
 ```sh
 $ export ENROOT_CACHE_PATH=$CINECA_SCRATCH/enroot/tmp/enroot-cache/group-$(id -g)
